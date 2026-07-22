@@ -937,6 +937,28 @@ def open_file():
     return jsonify({"ok": False})
 
 
+
+COOKIE_SITES = {"instagram.com", "x.com", "twitter.com"}
+
+def _needs_cookies(url):
+    try:
+        from urllib.parse import urlparse
+        host = urlparse(url).hostname or ""
+        return host.replace("www.", "") in COOKIE_SITES
+    except Exception:
+        return False
+
+def _find_browser():
+    candidates = [
+        ("edge",    os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\Edge\User Data")),
+        ("chrome",  os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\User Data")),
+        ("firefox", os.path.expandvars(r"%APPDATA%\Mozilla\Firefox\Profiles")),
+    ]
+    for name, path in candidates:
+        if os.path.isdir(path):
+            return name
+    return None
+
 @app.route("/start", methods=["POST"])
 def start():
     data = request.json
@@ -983,6 +1005,11 @@ def start():
             "writeautomaticsub": subs,
             "subtitleslangs": ["en"] if subs else [],
         }
+        if _needs_cookies(url):
+            browser = _find_browser()
+            if browser:
+                ydl_opts["cookiesfrombrowser"] = (browser,)
+                downloads[job_id]["log"] += f"Authenticating via {browser} cookies\n"
         if is_audio:
             ydl_opts["postprocessors"] = [{
                 "key": "FFmpegExtractAudio",
@@ -1060,3 +1087,4 @@ if __name__ == "__main__":
         background_color=bg,
     )
     webview.start()
+
