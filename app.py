@@ -459,10 +459,10 @@ HTML = r"""<!DOCTYPE html>
           <div class="select-wrap">
             <select id="format" onchange="updateContainerOptions(); saveSettings();">
               <option value="bestvideo+bestaudio/best">Best available</option>
-              <option value="bestvideo[height&lt;=1080]+bestaudio/best[height&lt;=1080]">1080p</option>
-              <option value="bestvideo[height&lt;=720]+bestaudio/best[height&lt;=720]">720p</option>
-              <option value="bestvideo[height&lt;=480]+bestaudio/best[height&lt;=480]">480p</option>
-              <option value="bestvideo[height&lt;=360]+bestaudio/best[height&lt;=360]">360p</option>
+              <option value="bestvideo[height&lt;=1080]+bestaudio/best[height&lt;=1080]/best">1080p</option>
+              <option value="bestvideo[height&lt;=720]+bestaudio/best[height&lt;=720]/best">720p</option>
+              <option value="bestvideo[height&lt;=480]+bestaudio/best[height&lt;=480]/best">480p</option>
+              <option value="bestvideo[height&lt;=360]+bestaudio/best[height&lt;=360]/best">360p</option>
               <option value="bestaudio/best" data-audio="1">Audio only</option>
             </select>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -1072,7 +1072,12 @@ def start():
                     downloads[job_id]["title"] = info.get("title", url)
                     downloads[job_id]["thumbnail"] = info.get("thumbnail") or ""
                     downloads[job_id]["log"] += f"Title: {info.get('title', url)}\nURL: {url}\n\n"
-                dl_info = ydl.extract_info(url, download=True)
+                    # Download straight from the metadata already fetched above.
+                    # Re-extracting would request the page a second time, which
+                    # TikTok intermittently rejects as suspicious traffic.
+                    dl_info = ydl.process_ie_result(info, download=True)
+                else:
+                    dl_info = ydl.extract_info(url, download=True)
                 fp = ""
                 try:
                     reqs = (dl_info or {}).get("requested_downloads") or []

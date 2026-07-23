@@ -3,10 +3,14 @@ from PyInstaller.utils.hooks import collect_all
 
 datas = []
 binaries = []
-hiddenimports = ['yt_dlp', 'yt_dlp.extractor', 'yt_dlp.extractor.extractors', 'flask', 'werkzeug', 'jinja2', 'click', 'webview', 'webview.platforms.edgechromium', 'webview.platforms.winforms', 'clr']
+hiddenimports = ['yt_dlp', 'yt_dlp.extractor', 'yt_dlp.extractor.extractors', 'flask', 'werkzeug', 'jinja2', 'click', 'webview', 'webview.platforms.edgechromium', 'webview.platforms.winforms', 'clr', 'curl_cffi', 'curl_cffi.requests']
 tmp_ret = collect_all('yt_dlp')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('webview')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
+# curl_cffi ships the libcurl-impersonate binaries that let yt-dlp mimic a real
+# browser's TLS fingerprint. TikTok serves a bot-check page without it.
+tmp_ret = collect_all('curl_cffi')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 
