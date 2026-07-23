@@ -380,6 +380,17 @@ HTML = r"""<!DOCTYPE html>
   ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
   ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); background-clip: content-box; border: 3px solid transparent; }
 
+  /* Explains a finished job that could not honour the requested format, e.g. a
+     photo post whose only stream is audio. */
+  .dl-note {
+    display: flex; align-items: flex-start; gap: 7px;
+    margin-top: 9px; padding: 8px 10px;
+    border-radius: var(--radius);
+    background: var(--warn-bg); color: var(--warn-text);
+    font-size: 12px; line-height: 1.45;
+  }
+  .dl-note svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+
   /* Marks the Quality control when audio-only is active, so a setting carried
      over from a previous session cannot silently turn a video into an MP3. */
   .audio-flag {
@@ -740,6 +751,10 @@ function renderJob(id) {
 
   const srcLine = src ? `<div class="dl-src"><span class="src-dot"></span>${escHtml(src)}</div>` : '';
 
+  const noteLine = j.note
+    ? `<div class="dl-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg><span>${escHtml(j.note)}</span></div>`
+    : '';
+
   el.innerHTML = `
     ${thumb}
     <div class="dl-body">
@@ -751,6 +766,7 @@ function renderJob(id) {
         ${pill}
       </div>
       ${progressHtml}
+      ${noteLine}
       <div class="dl-actions">${actions}</div>
       <pre class="log" id="${logId}" style="display:${wasOpen ? 'block' : 'none'}">${escHtml(j.log || '')}</pre>
     </div>
@@ -1029,6 +1045,7 @@ def start():
     downloads[job_id] = {
         "status": "running", "progress": 0, "progressText": "",
         "log": "", "title": url, "url": url, "thumbnail": "", "filepath": "",
+        "note": "",
     }
 
     def run():
@@ -1093,6 +1110,7 @@ def start():
                 else:
                     dl_info = ydl.extract_info(url, download=True)
                 fp = ""
+                reqs = []
                 try:
                     reqs = (dl_info or {}).get("requested_downloads") or []
                     if reqs:
@@ -1100,6 +1118,15 @@ def start():
                 except Exception:
                     fp = ""
                 downloads[job_id]["filepath"] = fp
+
+                # A link can resolve to an audio-only format even when video was
+                # asked for -- TikTok photo posts, for instance, carry nothing but
+                # their backing track. Say so rather than quietly saving an MP3.
+                if not is_audio and reqs and reqs[0].get("vcodec") == "none":
+                    note = ("This link has no video to download, so its audio track "
+                            "was saved instead. TikTok photo posts work this way.")
+                    downloads[job_id]["note"] = note
+                    downloads[job_id]["log"] += f"\nNote: {note}\n"
             downloads[job_id]["status"] = "done"
             downloads[job_id]["progress"] = 100
         except Exception as ex:
@@ -1124,6 +1151,7 @@ def progress_stream(job_id):
                 "url":          job.get("url", ""),
                 "thumbnail":    job.get("thumbnail", ""),
                 "filepath":     job.get("filepath", ""),
+                "note":         job.get("note", ""),
             }
             yield f"data: {json.dumps(payload)}\n\n"
             if payload["status"] in ("done", "error"):
