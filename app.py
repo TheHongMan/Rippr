@@ -380,6 +380,17 @@ HTML = r"""<!DOCTYPE html>
   ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
   ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); background-clip: content-box; border: 3px solid transparent; }
 
+  /* Marks the Quality control when audio-only is active, so a setting carried
+     over from a previous session cannot silently turn a video into an MP3. */
+  .audio-flag {
+    display: none; margin-left: 7px; padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--warn-bg); color: var(--warn-text);
+    font-size: 10px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; vertical-align: middle;
+  }
+  .audio-flag.on { display: inline-block; }
+
   @media (max-width: 520px) {
     .rip-btn { width: 56px; justify-content: center; padding: 0; }
     .rip-btn .rip-label { display: none; }
@@ -455,7 +466,7 @@ HTML = r"""<!DOCTYPE html>
     <div class="controls-bar">
       <div class="controls">
         <div class="control grow">
-          <label for="format">Quality</label>
+          <label for="format">Quality <span class="audio-flag" id="audioFlag">audio only</span></label>
           <div class="select-wrap">
             <select id="format" onchange="updateContainerOptions(); saveSettings();">
               <option value="bestvideo+bestaudio/best">Best available</option>
@@ -840,9 +851,12 @@ const AUDIO_CONTAINERS = [
 ];
 function updateContainerOptions() {
   const sel = $('format');
-  const isAudio = sel.options[sel.selectedIndex].dataset.audio === '1';
+  const opt = sel.options[sel.selectedIndex];
+  const isAudio = !!opt && opt.dataset.audio === '1';
   const list = isAudio ? AUDIO_CONTAINERS : VIDEO_CONTAINERS;
   $('container').innerHTML = list.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
+  const flag = $('audioFlag');
+  if (flag) flag.classList.toggle('on', isAudio);
 }
 
 /* ---------- Drag & drop (whole window) ---------- */
