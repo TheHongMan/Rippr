@@ -2,3 +2,5 @@ build/
 __pycache__/
 *.pyc
 
+# Local maintainer notes - never publish
+RELEASING.md
