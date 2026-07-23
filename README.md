@@ -21,7 +21,12 @@ Built with [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [pywebview](https://py
 
 ## Download
 
-Grab the latest `Rippr.exe` from the [Releases](https://github.com/TheHongMan/Rippr/releases) page. Double-click to run, no installation needed.
+Grab the latest `Rippr.exe` from the [Releases](https://github.com/TheHongMan/Rippr/releases/latest) page. Double-click to run, no installation needed.
+
+> **Instagram, X, and Facebook** need a logged-in session. Rippr reads cookies from
+> your browser automatically, but Chrome and Edge encrypt their cookie stores in a
+> way that cannot be read on Windows, so **log in to those sites in Firefox** for
+> downloads to work.
 
 ## Supported Sites
 
