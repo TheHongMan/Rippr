@@ -938,26 +938,66 @@ def open_file():
 
 
 
-COOKIE_SITES = {"instagram.com", "x.com", "twitter.com"}
+# Sites that refuse anonymous access and need a logged-in session.
+COOKIE_SITES = {"instagram.com", "x.com", "twitter.com", "facebook.com"}
 
-def _needs_cookies(url):
+# Firefox is probed first: Chrome/Edge cookies are sealed with App-Bound
+# Encryption on Windows and fail to decrypt (yt-dlp issue #10927).
+COOKIE_BROWSERS = ("firefox", "chrome", "edge", "brave", "opera", "vivaldi")
+
+_cookie_browser_cache = {}
+
+
+class _SilentLogger:
+    """Swallows yt-dlp output while probing browsers; the packaged app runs
+    windowed, so stderr is unavailable."""
+
+    def debug(self, msg):
+        pass
+
+    def info(self, msg):
+        pass
+
+    def warning(self, msg):
+        pass
+
+    def error(self, msg):
+        pass
+
+
+def _cookie_domain(url):
+    """Return the site domain if this URL needs a logged-in session, else None."""
     try:
         from urllib.parse import urlparse
-        host = urlparse(url).hostname or ""
-        return host.replace("www.", "") in COOKIE_SITES
+        host = (urlparse(url).hostname or "").lower()
+        if host.startswith("www."):
+            host = host[4:]
+        return host if host in COOKIE_SITES else None
     except Exception:
-        return False
+        return None
 
-def _find_browser():
-    candidates = [
-        ("edge",    os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\Edge\User Data")),
-        ("chrome",  os.path.expandvars(r"%LOCALAPPDATA%\Google\Chrome\User Data")),
-        ("firefox", os.path.expandvars(r"%APPDATA%\Mozilla\Firefox\Profiles")),
-    ]
-    for name, path in candidates:
-        if os.path.isdir(path):
-            return name
-    return None
+
+def _cookie_browser_for(domain):
+    """First browser whose cookie store actually decrypts and holds cookies for
+    `domain`. Returns None when no browser yields usable cookies."""
+    if domain in _cookie_browser_cache:
+        return _cookie_browser_cache[domain]
+    found = None
+    for name in COOKIE_BROWSERS:
+        try:
+            probe = yt_dlp.YoutubeDL({
+                "quiet": True,
+                "no_warnings": True,
+                "logger": _SilentLogger(),
+                "cookiesfrombrowser": (name,),
+            })
+            if any(domain in (c.domain or "") for c in probe.cookiejar):
+                found = name
+                break
+        except Exception:
+            continue
+    _cookie_browser_cache[domain] = found
+    return found
 
 @app.route("/start", methods=["POST"])
 def start():
@@ -1005,11 +1045,18 @@ def start():
             "writeautomaticsub": subs,
             "subtitleslangs": ["en"] if subs else [],
         }
-        if _needs_cookies(url):
-            browser = _find_browser()
+        cookie_domain = _cookie_domain(url)
+        if cookie_domain:
+            browser = _cookie_browser_for(cookie_domain)
             if browser:
                 ydl_opts["cookiesfrombrowser"] = (browser,)
-                downloads[job_id]["log"] += f"Authenticating via {browser} cookies\n"
+                downloads[job_id]["log"] += f"Using {browser} cookies for {cookie_domain}\n"
+            else:
+                downloads[job_id]["log"] += (
+                    f"No usable browser cookies for {cookie_domain}. "
+                    "Chrome/Edge cookies cannot be read on Windows; "
+                    "log in to the site in Firefox and retry.\n"
+                )
         if is_audio:
             ydl_opts["postprocessors"] = [{
                 "key": "FFmpegExtractAudio",
