@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+
+**Fixed**
+- When a TikTok link only gives sound, Rippr now says why. A Shop or promoted video that TikTok won't serve is no longer described the same way as a photo or slideshow post.
+- The download engine is refreshed to the latest version.
+
 ## 2.0.0
 
 Rippr has been rebuilt from the ground up.

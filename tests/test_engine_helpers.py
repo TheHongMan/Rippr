@@ -60,3 +60,48 @@ def test_lang_names():
     assert engine.lang_name("en") == "English"
     assert engine.lang_name("pt-BR") in ("Portuguese", "Portuguese (Brazil)")
     assert engine.lang_name("xx") == "XX"
+
+
+# ---- audio-only outcome of a video request ----------------------------------------------
+
+def _finish_video(tmp_path, *, ext, site="TikTok", vcodec="none", duration=None, thumbs=False):
+    path = tmp_path / f"clip.{ext}"
+    path.write_bytes(b"x")
+    job = engine.Job(id="j", url="https://www.tiktok.com/@a/video/1", mode="video", fmt="mp4")
+    job.site = site
+    rt = engine._Runtime(job)
+    rt.has_ffmpeg = True
+    rt.finals = [str(path)]
+    rt.item_vcodec = vcodec
+    rt.item_duration = duration
+    rt.item_has_thumbnails = thumbs
+    engine.DownloadManager._finish_ok(None, job, rt)
+    return job
+
+
+def test_withheld_tiktok_video_is_not_called_a_photo_post(tmp_path):
+    job = _finish_video(tmp_path, ext="m4a", duration=23.4, thumbs=True)
+    assert "Shop and promoted videos" in job.note
+    assert "Photo" not in job.note
+    assert job.resolution == ""
+
+
+def test_tiktok_photo_post_says_so(tmp_path):
+    job = _finish_video(tmp_path, ext="mp3", duration=None, thumbs=True)
+    assert "Photo and slideshow posts" in job.note
+    assert "Shop" not in job.note
+
+
+def test_audio_only_detected_from_saved_file_when_vcodec_is_unknown(tmp_path):
+    job = _finish_video(tmp_path, ext="m4a", vcodec=None, duration=12, thumbs=True)
+    assert "Shop and promoted videos" in job.note
+
+
+def test_other_sites_keep_the_plain_audio_only_note(tmp_path):
+    job = _finish_video(tmp_path, ext="m4a", site="SoundCloud", duration=200, thumbs=True)
+    assert job.note == "This link only has sound, so that's what was saved"
+
+
+def test_real_video_gets_no_audio_only_note(tmp_path):
+    job = _finish_video(tmp_path, ext="mp4", vcodec="h264", duration=23.4, thumbs=True)
+    assert job.note == ""
