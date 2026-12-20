@@ -1,0 +1,4 @@
+# What Rippr needs to run from source: python -m rippr
+yt-dlp[default,curl-cffi]>=2026.12.12
+pywebview>=6.2
+pythonnet>=3.0.5
