@@ -1,6 +1,15 @@
-build/
+# Python
 __pycache__/
 *.pyc
+.venv/
+.pytest_cache/
+
+# Build output (the exe ships through GitHub Releases)
+build/
+dist/
+
+# Local tooling
+.claude/
 
 # Local maintainer notes - never publish
 RELEASING.md

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Rippr</title>
+<link rel="stylesheet" href="styles.css">
+<script data-dev src="dev/mock.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="logo" viewBox="128 128 768 768">
+    <path fill="#0d0d10" d="M326.25,140.76l4.84-.04,263.26-.14,78.68.06c23.26.05,47.5-1.09,70.19,3.96,33.45,7.17,64.12,23.85,88.32,48.02,34.03,33.41,53.16,79.12,53.07,126.81l.24,267.21-.2,77.18c-.01,26.03,1.42,55.23-4.28,80.39-7.65,33.59-24.57,64.37-48.85,88.82-10.41,10.43-23.99,20.35-36.75,27.69-31.98,18.4-60.71,24.07-97.04,24.17l-276.24-.27c-24.34.18-48.69.21-73.03.1-22.25,0-41.79.86-63.7-3.46-68.11-13.42-122.48-65.74-138.94-133.21-5.97-24.48-4.9-46.34-4.91-71.43l-.06-63.28-.12-287.01c-.37-51.53,14.78-95.26,51.4-132.31,28.92-29.26,67.02-47.69,107.91-52.21,9.02-1.03,17.14-1,26.2-1.06Z"/>
+    <path fill="#fd1b24" d="M508.86,319.24c14.46-.23,28.17.34,42.54.56,21.1.33,41.52.86,62.6,1.83,26.06,1.2,50.4,1.67,76.44,4.85,24.6,2.32,44.12,12.05,59.44,31.76,14.94,19.2,18.35,38.78,21.59,62.11,5.04,38.33,6.2,77.08,3.46,115.65-1.37,19.18-3.98,37.04-6.36,56.02-9.5-4.6-19.8-8.91-29.48-13.25l-34.77-15.91c-3.84,1.83-11.89,6.99-15.78,9.33l-33.43,20.3c-14.89-9.59-30.35-18.83-44.98-28.72l-46.57,21.59c-14.87-6.01-32.3-11.61-47.67-17.24-6.49-1.07-41.71,13.16-51.47,15.73-13.59-5.5-29.66-13.96-43.58-20.19-7.44,4.57-14.75,9.35-21.92,14.34-6.76,4.67-14.8,10.58-22,14.2-11.35-6.02-24.1-14.98-35.55-21.26-4.84-2.65-9.3-5.88-14.45-8.12-6.38,2.23-19.44,8.9-25.97,12l-43.5,20.53c-8.23-55.43-9.76-113.19-3.46-168.88,3.04-26.93,7.43-53.99,26.99-74.48,9.83-10.27,22.14-17.83,35.75-21.94,19.71-5.83,60.88-6.66,82.05-7.8,36.46-1.96,73.57-2.3,110.09-3.01Z"/>
+    <path fill="#ffffff" d="M466.42,419.07c5.45-.25,7.89,1.43,12.47,3.98,5.42,3.02,10.81,6.11,16.22,9.14,16.45,9.13,32.83,18.41,49.12,27.83,11.95,6.82,24.23,13.47,35.93,20.42,7.46,4.35,8.48,15.58.68,20.18-14.02,8.27-28.88,16.32-43.12,24.13-20.67,12.06-42.58,23.4-63.74,34.65-3.9,2.07-6.64,2.72-10.87,1.16-10.69-3.95-8.19-19.39-8.26-28.88l-.16-34.72c-.06-20.81-.23-41.63-.02-62.44.09-9.17,2.96-12.75,11.76-15.45Z"/>
+    <path fill="#ffffff" d="M513.49,600.58c10.68,2.54,26.07,7.58,36.99,10.74l-.05,116.2,45.46.56c-26.65,31.71-56.05,63.91-83.45,95.4-9.6-11.67-20.42-22.61-29.88-34.21-17.07-20.93-36-40.65-53.13-61.38l46.27.03c.39-11.31.08-24.04.08-35.49l-.21-79.43c12.76-4.23,25.02-8.56,37.91-12.43Z"/>
+    <path fill="#fd1b24" d="M704.47,594.91c4.79.76,50.27,22.92,57.51,26.2-4.37,10.93-9.7,20.6-17.75,29.33-8.7,9.3-19.6,16.25-31.7,20.22-13.37,4.51-32.07,5.69-46.5,6.74-19.8,1.45-39.63,2.45-59.48,3-9.33.24-18.52.65-27.9.83-.71-22.01-.15-46.51-.11-68.68,9.77-5.19,20.93-10.03,30.34-15.61,11.81,8.73,31.94,21.4,44.51,29.27,14.51-7.42,36.07-22.22,51.07-31.29Z"/>
+    <path fill="#fd1b24" d="M325.51,595.06c17.25,9.22,33.82,21.23,51.77,31.05,14.05-8.07,30.37-20.07,43.98-29.13,7.73,3.55,20.33,8.96,27.14,13.22l.13,41.49c.02,9.61.26,19.94-.58,29.46-9.45.08-19.76-.53-29.27-.92-27.11-.94-54.1-1.6-81.08-4.63-4.61-.52-9.05-.94-13.62-1.88-6.06-1.21-11.95-3.16-17.54-5.8-18.88-8.69-33.52-24.56-40.66-44.08,19.84-9.72,39.75-19.31,59.72-28.77Z"/>
+  </symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l2.9-2.9a4.5 4.5 0 0 0-6.4-6.4l-1.6 1.6"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-2.9 2.9a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"/></symbol>
+  <symbol id="i-rip" viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2h7.4a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-reveal" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h3.6l2 2h7.4a2 2 0 0 1 2 2v1"/><path d="M3.5 7.5V17a2 2 0 0 0 2 2h5"/><circle cx="16.5" cy="15.5" r="3"/><path d="m18.7 17.7 2 2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M8.5 5.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L9.7 5.1a.8.8 0 0 0-1.2.7z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path class="fill" d="M10.2 9.6v4.8a.5.5 0 0 0 .75.43l4-2.4a.5.5 0 0 0 0-.86l-4-2.4a.5.5 0 0 0-.75.43z"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 17.5V6.2l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.2" r="2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.2"/><path d="M12 16.3v.2"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle class="fill" cx="6" cy="12" r="1.5"/><circle class="fill" cx="12" cy="12" r="1.5"/><circle class="fill" cx="18" cy="12" r="1.5"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M10.6 10.2a2.3 2.3 0 1 0 0 3.6"/><path d="M17.1 10.2a2.3 2.3 0 1 0 0 3.6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6.5h12M4 11.5h12M4 16.5h7"/><path class="fill" d="M15 14v5.2a.5.5 0 0 0 .76.43l4.1-2.6a.5.5 0 0 0 0-.85l-4.1-2.6A.5.5 0 0 0 15 14z"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8.5" y="3" width="7" height="4" rx="1.2"/><path d="M8.5 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1.5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10"/><path d="m19.5 4.5-8 8"/><path d="M17.5 14v4a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z"/><path d="M14 3.5V8h4.5"/><path d="M9 12.5h6M9 16h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3.5 5.5 13.5H12l-1 7 7.5-10H12z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L20 11a5 5 0 0 1-6.6 6.2l-4.6 4.6a2 2 0 0 1-2.8-2.8l4.6-4.6A5 5 0 0 1 16.8 7.8z" transform="translate(-1.5 -2.5)"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" aria-hidden="true"><use href="#logo"/></svg>
+      <span class="wordmark">Rippr</span>
+    </div>
+    <div class="topbar-end">
+      <div class="pulse" id="pulse" data-state="idle">
+        <span class="led" aria-hidden="true"></span>
+        <span id="pulse-text">Ready</span>
+      </div>
+      <button type="button" class="icon-btn" id="settings-btn" aria-label="Settings" title="Settings (Ctrl+,)">
+        <svg aria-hidden="true"><use href="#i-tune"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="New download">
+    <form class="capture" id="capture" autocomplete="off" novalidate>
+      <div class="field" id="field">
+        <svg class="field-icon" aria-hidden="true"><use href="#i-link"/></svg>
+        <input id="url" type="text" inputmode="url" spellcheck="false" autocapitalize="off"
+               placeholder="Paste a video or playlist link" aria-label="Video or playlist link" aria-describedby="probe-status">
+        <button type="button" class="field-clear" id="url-clear" aria-label="Clear the link" title="Clear (Esc)" hidden>
+          <svg aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <button type="submit" class="rip" id="rip" disabled title="Rip (Enter)">
+        <svg aria-hidden="true"><use href="#i-rip"/></svg><span>Rip</span>
+      </button>
+    </form>
+
+    <div class="clip" id="clip" hidden>
+      <svg aria-hidden="true"><use href="#i-clipboard"/></svg>
+      <span class="clip-text">Link on your clipboard: <span class="clip-url" id="clip-url"></span></span>
+      <button type="button" class="btn btn-sm" id="clip-use">Paste it</button>
+      <button type="button" class="icon-btn icon-btn-sm" id="clip-dismiss" aria-label="Dismiss"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+
+    <div class="preview-wrap" id="preview-wrap">
+      <div class="preview-clip">
+        <div class="preview" id="preview" aria-live="polite"></div>
+      </div>
+    </div>
+    <p class="sr-only" id="probe-status" aria-live="polite"></p>
+
+    <div class="options" id="options">
+      <div class="seg" role="radiogroup" aria-label="Save as">
+        <label class="seg-item"><input type="radio" name="mode" value="video"><span><svg aria-hidden="true"><use href="#i-video"/></svg>Video</span></label>
+        <label class="seg-item"><input type="radio" name="mode" value="audio"><span><svg aria-hidden="true"><use href="#i-audio"/></svg>Audio</span></label>
+      </div>
+      <label class="pick" id="quality-pick">
+        <span class="pick-pre">Quality</span>
+        <span class="pick-value" id="quality-value">Best</span>
+        <svg class="pick-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <select id="quality" aria-label="Quality"></select>
+      </label>
+      <label class="pick" id="format-pick">
+        <span class="pick-pre">Format</span>
+        <span class="pick-value" id="format-value">MP4</span>
+        <svg class="pick-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+        <select id="format" aria-label="Format"></select>
+      </label>
+      <button type="button" class="chip" id="subs" aria-pressed="false" title="Save subtitles with the video">
+        <svg aria-hidden="true"><use href="#i-cc"/></svg><span class="chip-label">Subtitles</span>
+      </button>
+      <button type="button" class="chip folder-chip" id="folder-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="folder-menu">
+        <svg aria-hidden="true"><use href="#i-folder"/></svg>
+        <span class="folder-name" id="folder-name">Downloads</span>
+        <svg class="chip-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <main class="downloads" id="downloads">
+    <div class="column">
+      <div class="banners" id="banners"></div>
+      <div class="list-head" id="list-head" hidden>
+        <h2>Downloads <span class="count" id="count"></span></h2>
+        <button type="button" class="text-btn" id="clear-finished">Clear finished</button>
+      </div>
+      <ol class="list" id="list" aria-label="Downloads"></ol>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-mark" aria-hidden="true"><svg><use href="#i-rip"/></svg></div>
+        <h2 class="empty-title">Paste a link to start</h2>
+        <p class="empty-copy">Copy a link from YouTube, TikTok, Instagram, X, Reddit, SoundCloud or hundreds of other sites, then press <kbd>Ctrl</kbd> <kbd>V</kbd> anywhere in this window.</p>
+        <p class="empty-keys"><span>You can also drag a link onto the window.</span></p>
+        <div class="helpers" id="empty-helpers"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="menu" id="folder-menu" popover role="menu" aria-label="Save folder">
+  <div class="menu-path selectable" id="folder-path"></div>
+  <button type="button" class="menu-item" role="menuitem" data-folder-action="open"><svg aria-hidden="true"><use href="#i-external"/></svg>Open folder</button>
+  <button type="button" class="menu-item" role="menuitem" data-folder-action="choose"><svg aria-hidden="true"><use href="#i-folder"/></svg>Choose another folder…</button>
+  <div class="menu-recents" id="folder-recents"></div>
+</div>
+
+<div class="menu" id="row-menu" popover role="menu" aria-label="Download actions"></div>
+
+<dialog class="drawer" id="settings" aria-labelledby="settings-title">
+  <div class="drawer-head">
+    <h2 id="settings-title">Settings</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Close settings"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <section class="set-group" aria-labelledby="sg-downloads">
+      <h3 id="sg-downloads">Downloads</h3>
+      <div class="set-row">
+        <div class="set-label"><span>Save to</span><span class="set-hint path selectable" id="set-folder"></span></div>
+        <button type="button" class="btn" id="set-folder-btn">Change…</button>
+      </div>
+      <div class="set-row">
+        <div class="set-label"><label for="set-concurrency">Downloads at once</label><span class="set-hint">More at once can slow each one down.</span></div>
+        <div class="pick pick-plain">
+          <span class="pick-value" data-mirror="set-concurrency"></span>
+          <svg class="pick-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+          <select id="set-concurrency" data-setting="concurrency" data-type="int">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+          </select>
+        </div>
+      </div>
+      <label class="set-row" for="set-auto-start">
+        <span class="set-label"><span>Start as soon as you paste</span><span class="set-hint">Uses the options under the link box. Handy for ripping lots of links in a row.</span></span>
+        <input type="checkbox" class="switch" role="switch" id="set-auto-start" data-setting="auto_start">
+      </label>
+      <label class="set-row" for="set-filename-id">
+        <span class="set-label"><span>Add the video ID to file names</span><span class="set-hint">Keeps files apart when two videos share a title.</span></span>
+        <input type="checkbox" class="switch" role="switch" id="set-filename-id" data-setting="filename_id">
+      </label>
+    </section>
+
+    <section class="set-group" aria-labelledby="sg-media">
+      <h3 id="sg-media">Video and audio</h3>
+      <div class="set-row">
+        <div class="set-label"><label for="set-sub-lang">Subtitle language</label><span class="set-hint">Used when Subtitles is on. Falls back to auto-generated captions.</span></div>
+        <div class="pick pick-plain">
+          <span class="pick-value" data-mirror="set-sub-lang"></span>
+          <svg class="pick-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+          <select id="set-sub-lang" data-setting="subtitle_lang"></select>
+        </div>
+      </div>
+      <label class="set-row" for="set-cover">
+        <span class="set-label"><span>Add cover art to audio</span><span class="set-hint">Embeds the video thumbnail and tags in MP3, M4A, Opus and FLAC files.</span></span>
+        <input type="checkbox" class="switch" role="switch" id="set-cover" data-setting="audio_cover">
+      </label>
+    </section>
+
+    <section class="set-group" aria-labelledby="sg-signin">
+      <h3 id="sg-signin">Sign-ins</h3>
+      <div class="set-row">
+        <div class="set-label"><label for="set-cookies">Borrow sign-ins from</label><span class="set-hint">Instagram, X, Facebook and private videos need you signed in. Rippr reads that sign-in from your browser only when a site asks for it. Firefox works best: Chrome and Edge lock theirs while they're open.</span></div>
+        <div class="pick pick-plain">
+          <span class="pick-value" data-mirror="set-cookies"></span>
+          <svg class="pick-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+          <select id="set-cookies" data-setting="cookies_browser">
+            <option value="auto">Automatic</option>
+            <option value="firefox">Firefox</option>
+            <option value="chrome">Chrome</option>
+            <option value="edge">Edge</option>
+            <option value="brave">Brave</option>
+            <option value="opera">Opera</option>
+            <option value="vivaldi">Vivaldi</option>
+            <option value="chromium">Chromium</option>
+            <option value="off">Don't use sign-ins</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="set-group" aria-labelledby="sg-look">
+      <h3 id="sg-look">Appearance</h3>
+      <div class="set-row">
+        <div class="set-label"><span id="theme-label">Theme</span></div>
+        <div class="seg seg-sm" role="radiogroup" aria-labelledby="theme-label">
+          <label class="seg-item"><input type="radio" name="theme" value="system"><span>System</span></label>
+          <label class="seg-item"><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+          <label class="seg-item"><input type="radio" name="theme" value="light"><span>Light</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="set-group" aria-labelledby="sg-engine">
+      <h3 id="sg-engine">Download engine</h3>
+      <div class="set-block" id="engine-block"></div>
+      <label class="set-row" for="set-auto-engine">
+        <span class="set-label"><span>Update automatically</span><span class="set-hint">Sites change often. Updates keep downloads working and take effect the next time Rippr opens.</span></span>
+        <input type="checkbox" class="switch" role="switch" id="set-auto-engine" data-setting="auto_update_engine">
+      </label>
+    </section>
+
+    <section class="set-group" aria-labelledby="sg-helpers">
+      <h3 id="sg-helpers">Helpers</h3>
+      <div class="set-block" id="helpers-block"></div>
+    </section>
+
+    <section class="set-group" aria-labelledby="sg-about">
+      <h3 id="sg-about">About</h3>
+      <div class="about">
+        <p><strong>Rippr <span id="about-version"></span></strong><br><span class="set-hint">Free and open source. Built on yt-dlp and FFmpeg.</span></p>
+        <div class="about-links">
+          <button type="button" class="btn btn-sm" data-link="repo"><svg aria-hidden="true"><use href="#i-external"/></svg>Website</button>
+          <button type="button" class="btn btn-sm" data-link="issues"><svg aria-hidden="true"><use href="#i-external"/></svg>Report a problem</button>
+          <button type="button" class="btn btn-sm" id="open-logs"><svg aria-hidden="true"><use href="#i-log"/></svg>Log files</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="quit-dialog" aria-labelledby="quit-title" aria-describedby="quit-copy">
+  <h2 id="quit-title">Quit while downloading?</h2>
+  <p id="quit-copy"></p>
+  <div class="dialog-actions">
+    <button type="button" class="btn" id="quit-keep" autofocus>Keep downloading</button>
+    <button type="button" class="btn btn-primary" id="quit-go">Quit</button>
+  </div>
+</dialog>
+
+<div class="veil" id="veil" hidden>
+  <div class="veil-target"><svg aria-hidden="true"><use href="#i-rip"/></svg><span>Drop to rip</span></div>
+</div>
+
+<div class="toasts" id="toasts" role="region" aria-label="Notifications" aria-live="polite"></div>
+<div class="sr-only" id="announcer" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

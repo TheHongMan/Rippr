@@ -1,0 +1,5 @@
+# Building and testing: pip install -r requirements-dev.txt
+-r requirements.txt
+pyinstaller>=6.22
+pytest>=8
+pyflakes>=3
