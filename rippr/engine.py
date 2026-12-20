@@ -265,6 +265,26 @@ class Job:
         return job
 
 
+AUDIO_EXTS = frozenset({".mp3", ".m4a", ".opus", ".flac", ".wav", ".aac", ".ogg", ".oga", ".weba"})
+
+
+def _audio_only_note(site: str, duration, has_thumbnails: bool) -> str:
+    """Why a video request came back as sound only.
+
+    TikTok gives audio only for two different reasons. A photo or slideshow post
+    really has nothing but its backing track. A Shop or promoted video is a real
+    clip whose video address TikTok blanks out, so only its music can be fetched;
+    nothing Rippr can send (cookies, another format) gets the video back. A real
+    clip still reports a length and cover thumbnails, which a photo post doesn't.
+    """
+    if (site or "").lower() == "tiktok":
+        if duration and duration > 0 and has_thumbnails:
+            return ("TikTok didn't provide this video, so only its sound was saved. "
+                    "Some Shop and promoted videos are served this way and can't be downloaded")
+        return "This post has no video, so its sound was saved. Photo and slideshow posts work this way"
+    return "This link only has sound, so that's what was saved"
+
+
 class _Runtime:
     """Per-run scratch state that never leaves the engine."""
 
@@ -289,6 +309,8 @@ class _Runtime:
         self.parts: dict[str, tuple[int, int]] = {}
         self.finished_parts: set[str] = set()
         self.item_vcodec: str | None = None
+        self.item_duration: float | None = None
+        self.item_has_thumbnails = False
         self.max_side = 0
         self.chosen_side = 0
         self.skipped_live = 0
@@ -1205,6 +1227,8 @@ class DownloadManager:
         duration = info.get("duration")
         rt.plan = [(str(f.get("format_id")), _est_size(f, duration)) for f in fmts]
         rt.item_vcodec = info.get("vcodec")
+        rt.item_duration = info.get("duration")
+        rt.item_has_thumbnails = bool(info.get("thumbnails") or info.get("thumbnail"))
         side = formats.frame_side(info) or 0
         if rt.item_vcodec != "none" and side:
             rt.chosen_side = side
@@ -1343,10 +1367,12 @@ class DownloadManager:
                 if job.mode == "video":
                     side = _video_short_side(path)
                     job.resolution = formats.quality_label(formats.snap(side)) if side else ""
-            audio_only = rt.item_vcodec == "none"
+            # The saved file's extension backs up the vcodec check: yt-dlp doesn't
+            # always report vcodec for the format it fell back to.
+            audio_only = rt.item_vcodec == "none" or f".{ext}" in AUDIO_EXTS
             if job.mode == "video":
                 if audio_only:
-                    notes.append("This link only has sound, so that's what was saved")
+                    notes.append(_audio_only_note(job.site, rt.item_duration, rt.item_has_thumbnails))
                     job.resolution = ""
                 elif ext and ext != job.fmt:
                     reason = f" (FFmpeg is needed for {job.fmt.upper()})" if not rt.has_ffmpeg else ""
